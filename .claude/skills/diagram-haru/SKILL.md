@@ -22,6 +22,7 @@ description: ハル向けパーソナル図解。AI・ツール・仕組みを�
 | 用語のやさしい言い換え例 | [references/term-dictionary.md](references/term-dictionary.md) |
 | ページ構成の模範 | [references/exemplar.md](references/exemplar.md) |
 | スプライト画像の切り出し | [references/sprite-sheets.md](references/sprite-sheets.md) |
+| 次スキル再利用・制作の学び・チェックリスト | [references/skill-crafting-playbook.md](references/skill-crafting-playbook.md) |
 
 ---
 
