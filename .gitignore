@@ -1,5 +1,6 @@
 output/*.html
 !output/claude-agent.html
 !output/genspark.html
+!output/skill-crafting-insights.html
 deploy-history.log
 .netlify/
