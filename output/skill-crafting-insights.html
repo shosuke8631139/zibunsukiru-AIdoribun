@@ -7,92 +7,220 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --haru: hsl(350, 70%, 45%);
-      --sakura: hsl(330, 75%, 55%);
-      --mirai: hsl(190, 85%, 38%);
-      --header-gradient: linear-gradient(105deg, hsl(350, 70%, 45%), hsl(190, 85%, 38%));
+      --paper: #fffbf9;
+      --paper-2: #fff5f2;
+      --mist: rgba(255, 255, 255, 0.72);
+      --ink: #3a3634;
+      --ink-soft: #6e6763;
+      --blossom: #e5989b;
+      --blossom-deep: #c97074;
+      --blossom-faint: rgba(229, 152, 155, 0.18);
+      --line: rgba(58, 54, 52, 0.08);
+      --shadow-soft: 0 20px 50px -24px rgba(201, 112, 116, 0.35);
+      --radius-xl: 1.75rem;
+      --radius-2xl: 2.25rem;
     }
-    body { font-family: 'Noto Sans JP', sans-serif; }
-    .header-gradient { background: var(--header-gradient); }
-    .section-card {
-      background: white;
-      border-radius: 1rem;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
-      padding: 2rem;
-      margin-bottom: 2rem;
+
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .heal-float { animation: none !important; }
     }
-    .term-explain {
-      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
-      border-left: 4px solid #7c3aed;
-      padding: 1.5rem;
-      border-radius: 0.75rem;
-      margin: 1.5rem 0;
+
+    body.heal-body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 120% 80% at 50% -20%, rgba(255, 228, 225, 0.65) 0%, transparent 55%),
+        radial-gradient(ellipse 90% 50% at 100% 40%, rgba(255, 240, 245, 0.5) 0%, transparent 45%),
+        radial-gradient(ellipse 70% 40% at 0% 80%, rgba(255, 235, 238, 0.4) 0%, transparent 50%),
+        linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      font-size: 1.0625rem;
+      line-height: 1.9;
     }
+
+    .heal-wrap {
+      max-width: 42rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: clamp(1.25rem, 4vw, 1.75rem);
+      padding-right: clamp(1.25rem, 4vw, 1.75rem);
+      padding-bottom: 5rem;
+    }
+
+    .heal-hero {
+      padding-top: clamp(2.5rem, 6vw, 4rem);
+      padding-bottom: clamp(2rem, 5vw, 3rem);
+      text-align: center;
+    }
+
+    .heal-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--blossom-deep);
+      background: var(--mist);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      padding: 0.4rem 1rem;
+      border-radius: 9999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .heal-hero h1 {
+      font-size: clamp(1.65rem, 5vw, 2.15rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .heal-hero-lead {
+      margin-top: 1.25rem;
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--ink-soft);
+      line-height: 1.85;
+      max-width: 32rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .heal-hero-whisper {
+      margin-top: 1.75rem;
+      font-size: 0.9375rem;
+      color: var(--ink-soft);
+      opacity: 0.92;
+      font-weight: 300;
+    }
+
+    .heal-section {
+      margin-top: clamp(3rem, 8vw, 4.5rem);
+    }
+
+    .heal-section-kicker {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blossom-deep);
+      margin-bottom: 0.5rem;
+    }
+
+    .heal-section-title {
+      font-size: clamp(1.35rem, 3.5vw, 1.65rem);
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .heal-section-sub {
+      font-size: 0.98rem;
+      color: var(--ink-soft);
+      margin-bottom: 1.75rem;
+      line-height: 1.75;
+    }
+
+    .heal-card {
+      background: var(--mist);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      padding: clamp(1.5rem, 4vw, 2rem);
+    }
+
+    .heal-card + .heal-card {
+      margin-top: 1.25rem;
+    }
+
+    .heal-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: clamp(2.5rem, 6vw, 3.5rem) 0;
+      color: var(--blossom);
+      opacity: 0.55;
+    }
+
+    .heal-divider span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .heal-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      background: var(--blossom-faint);
+      color: var(--blossom-deep);
+      margin-bottom: 0.65rem;
+    }
+
     .char-bubble {
       position: relative;
-      padding: 1.25rem 1.5rem;
-      border-radius: 1rem;
-      margin-left: 0.5rem;
+      padding: 1.35rem 1.5rem;
+      border-radius: var(--radius-xl);
+      margin-left: 0.25rem;
+      box-shadow: 0 8px 28px -12px rgba(58, 54, 52, 0.12);
     }
     .char-bubble::before {
       content: '';
       position: absolute;
-      left: -10px;
-      top: 18px;
-      border-width: 10px;
+      left: -8px;
+      top: 22px;
+      border-width: 8px;
       border-style: solid;
     }
     .bubble-haru {
-      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
-      border: 2px solid #fb7185;
+      background: linear-gradient(145deg, #fff8f8 0%, #ffefef 100%);
+      border: 1px solid rgba(229, 152, 155, 0.35);
     }
-    .bubble-haru::before { border-color: transparent #fb7185 transparent transparent; }
+    .bubble-haru::before { border-color: transparent rgba(229, 152, 155, 0.45) transparent transparent; }
     .bubble-sakura {
-      background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
-      border: 2px solid #ec4899;
+      background: linear-gradient(145deg, #fffafd 0%, #fff0f7 100%);
+      border: 1px solid rgba(232, 160, 195, 0.35);
     }
-    .bubble-sakura::before { border-color: transparent #ec4899 transparent transparent; }
+    .bubble-sakura::before { border-color: transparent rgba(232, 160, 195, 0.4) transparent transparent; }
     .bubble-mirai {
-      background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);
-      border: 2px solid #06b6d4;
+      background: linear-gradient(145deg, #f6fdff 0%, #eef9fc 100%);
+      border: 1px solid rgba(150, 200, 210, 0.4);
     }
-    .bubble-mirai::before { border-color: transparent #06b6d4 transparent transparent; }
-    .big-picture {
-      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-      border: 2px dashed #94a3b8;
-      border-radius: 1rem;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-    }
-    .toc {
-      position: fixed;
-      right: 1.5rem;
-      top: 50%;
-      transform: translateY(-50%);
-      background: white;
-      padding: 1rem;
-      border-radius: 0.75rem;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-      max-height: 75vh;
-      overflow-y: auto;
-      z-index: 50;
-      font-size: 0.875rem;
-    }
-    @media (max-width: 1280px) { .toc { display: none; } }
+    .bubble-mirai::before { border-color: transparent rgba(150, 200, 210, 0.45) transparent transparent; }
+
+    .bubble-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; display: block; }
+    .bubble-haru .bubble-name { color: var(--blossom-deep); }
+    .bubble-sakura .bubble-name { color: #b85a8a; }
+    .bubble-mirai .bubble-name { color: #3d8a9e; }
+    .bubble-text { font-size: 1rem; line-height: 1.85; color: var(--ink); }
 
     .haru-avatar {
-      width: 150px;
-      height: 150px;
+      width: 132px;
+      height: 132px;
       border-radius: 50%;
       overflow: hidden;
       flex-shrink: 0;
       background-repeat: no-repeat;
       background-size: 400% 300%;
-      background-color: #ffffff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      background-color: #fff;
+      box-shadow: 0 10px 30px -8px rgba(58, 54, 52, 0.15);
+      border: 3px solid rgba(255, 255, 255, 0.95);
     }
     .img0 { background-image: url('../zukaisukiru-kasa2/image_0.png'); }
     .img1 { background-image: url('../zukaisukiru-kasa2/image_1.png'); }
@@ -108,369 +236,739 @@
     .ctx3 { background-position-x: 66.666%; }
     .ctx4 { background-position-x: 100%; }
 
-    .flow-arrow { color: #64748b; }
-    .trial-card {
-      border-left: 4px solid #f43f5e;
-      background: #fff1f2;
-      padding: 1rem 1.25rem;
-      border-radius: 0 0.75rem 0.75rem 0;
+    .heal-chat-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .heal-chat-row:last-child { margin-bottom: 0; }
+
+    .heal-chat-row--tight { margin-bottom: 1.35rem; }
+    .heal-chat-row--tight:last-child { margin-bottom: 0; }
+
+    .heal-trio-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+    }
+    .heal-trio-bar .haru-avatar {
+      width: 72px;
+      height: 72px;
+      border-width: 2px;
+    }
+    .heal-trio-bar .hero-sakura {
+      /* 先頭の3人並びだけ、さくらの顔位置を中央寄せ */
+      background-position-y: calc(94% - 14px);
+    }
+    .heal-trio-bar figcaption {
+      width: 100%;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin-top: 0.35rem;
+    }
+
+    .heal-flow-grid {
+      display: grid;
+      gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      .heal-flow-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .heal-flow-grid.four { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .heal-flow-cell {
+      text-align: center;
+      padding: 1.25rem 1rem;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 1.25rem;
+      border: 1px solid var(--line);
+    }
+    .heal-flow-cell i { color: var(--blossom-deep); opacity: 0.85; }
+    .heal-flow-cell .t { font-weight: 600; font-size: 0.95rem; margin-top: 0.5rem; color: var(--ink); }
+    .heal-flow-cell .d { font-size: 0.875rem; color: var(--ink-soft); margin-top: 0.35rem; line-height: 1.65; }
+
+    .heal-term {
+      padding: 1.5rem 1.35rem;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid var(--line);
       margin-bottom: 1rem;
+    }
+    .heal-term:last-child { margin-bottom: 0; }
+    .heal-term h3 { font-weight: 600; color: var(--blossom-deep); font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .heal-term .hook { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.65rem; line-height: 1.7; }
+    .heal-term p { font-size: 0.98rem; color: var(--ink); line-height: 1.85; }
+
+    .heal-table-wrap { overflow-x: auto; border-radius: var(--radius-xl); border: 1px solid var(--line); }
+    .heal-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .heal-table th {
+      background: rgba(229, 152, 155, 0.12);
+      color: var(--ink);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .heal-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--ink-soft);
+    }
+    .heal-table tr:last-child td { border-bottom: none; }
+    .heal-table td:first-child { font-weight: 500; color: var(--ink); white-space: nowrap; }
+    .heal-table tr:nth-child(even) td { background: rgba(255, 255, 255, 0.35); }
+
+    .heal-check {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      padding: 1.15rem 1.25rem;
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 1.25rem;
+      border: 1px solid var(--line);
+      margin-bottom: 0.85rem;
+    }
+    .heal-check:last-of-type { margin-bottom: 0; }
+    .heal-check i { flex-shrink: 0; color: #8fb89a; margin-top: 0.2rem; }
+    .heal-check .t { font-weight: 600; color: var(--ink); display: block; margin-bottom: 0.25rem; }
+    .heal-check .d { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.8; }
+
+    .heal-cta {
+      margin-top: 2rem;
+      padding: 1.5rem 1.35rem;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(255, 248, 240, 0.95) 0%, rgba(255, 236, 232, 0.9) 100%);
+      border: 1px solid rgba(229, 152, 155, 0.25);
+      text-align: center;
+    }
+    .heal-cta p { font-size: 0.98rem; color: var(--ink); line-height: 1.85; }
+
+    .heal-close {
+      margin-top: 3rem;
+      padding: 2.5rem 1.5rem;
+      border-radius: var(--radius-2xl);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 245, 246, 0.9) 100%);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+    .heal-close p { font-size: 1rem; color: var(--ink-soft); line-height: 1.85; max-width: 28rem; margin: 0 auto; }
+
+    code {
+      font-size: 0.82em;
+      background: rgba(229, 152, 155, 0.12);
+      padding: 0.12em 0.4em;
+      border-radius: 0.35rem;
+      color: var(--blossom-deep);
+    }
+
+    .toc {
+      position: fixed;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--mist);
+      backdrop-filter: blur(14px);
+      padding: 1rem 1.1rem;
+      border-radius: 1.25rem;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      max-height: 78vh;
+      overflow-y: auto;
+      z-index: 50;
+      font-size: 0.78rem;
+    }
+    .toc a { color: var(--ink-soft); text-decoration: none; display: block; padding: 0.25rem 0; border-radius: 0.35rem; }
+    .toc a:hover { color: var(--blossom-deep); }
+    @media (max-width: 1100px) { .toc { display: none; } }
+
+    .heal-float {
+      animation: heal-breathe 7s ease-in-out infinite;
+    }
+    @keyframes heal-breathe {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
     }
   </style>
 </head>
-<body class="bg-slate-50">
+<body class="heal-body">
   <nav class="toc" aria-label="目次">
-    <p class="font-bold text-slate-700 mb-2">目次</p>
-    <ul class="space-y-1 text-slate-600">
-      <li><a href="#big-picture" class="hover:text-rose-600">全体像</a></li>
-      <li><a href="#three" class="hover:text-rose-600">まず3つ</a></li>
-      <li><a href="#terms" class="hover:text-rose-600">用語</a></li>
-      <li><a href="#intro-chat" class="hover:text-rose-600">導入</a></li>
-      <li><a href="#craft" class="hover:text-rose-600">工夫したポイント</a></li>
-      <li><a href="#trial" class="hover:text-rose-600">試行錯誤</a></li>
-      <li><a href="#compare" class="hover:text-rose-600">従来との違い</a></li>
-      <li><a href="#my-business" class="hover:text-rose-600">次の図解で</a></li>
-      <li><a href="#summary" class="hover:text-rose-600">まとめ</a></li>
+    <p class="font-semibold text-[var(--ink)] mb-2 text-xs tracking-wide">もくじ</p>
+    <ul class="space-y-0.5">
+      <li><a href="#big-picture">全体の地図</a></li>
+      <li><a href="#three">3つの芯</a></li>
+      <li><a href="#terms">用語</a></li>
+      <li><a href="#intro-chat">はじめの会話</a></li>
+      <li><a href="#craft">設計の工夫</a></li>
+      <li><a href="#trial">試行錯誤</a></li>
+      <li><a href="#compare">くらべる</a></li>
+      <li><a href="#my-business">次の一歩</a></li>
+      <li><a href="#summary">おわりに</a></li>
     </ul>
   </nav>
 
-  <header class="header-gradient text-white py-8">
-    <div class="max-w-4xl mx-auto px-4">
-      <h1 class="text-3xl md:text-4xl font-bold">パーソナル図解スキル作成の工夫と試行錯誤</h1>
-      <p class="mt-2 text-lg opacity-95">diagram-haru を作るときに押さえたポイントを、全体像から整理したメモ</p>
-    </div>
-  </header>
-
-  <main class="max-w-4xl mx-auto px-4 py-8">
-
-    <section class="section-card" id="big-picture">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-12 h-12 bg-slate-800 rounded-xl flex items-center justify-center">
-          <i data-lucide="map" class="w-6 h-6 text-white"></i>
-        </div>
-        <div>
-          <h2 class="text-2xl font-bold text-slate-800">全体像（まずここだけ）</h2>
-          <p class="text-slate-500">このあとの話は、全部この流れのどこかを説明しているだけ</p>
-        </div>
+  <div class="heal-wrap">
+    <header class="heal-hero heal-float">
+      <div class="heal-hero-badge">
+        <i data-lucide="flower-2" class="w-3.5 h-3.5"></i>
+        Haru パーソナル図解
       </div>
-      <div class="big-picture">
-        <p class="text-slate-700 mb-4 font-medium">「誰向けに、どう伝えるか」を決める → スキルに書く → 図解HTMLを出す → <strong>見た目と画像を試行錯誤</strong> → 公開用にファイルと一覧を整える。</p>
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-center text-sm">
-          <div class="flex-1 p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
-            <i data-lucide="user-circle" class="w-8 h-8 mx-auto text-rose-500 mb-2"></i>
-            <p class="font-semibold text-slate-800">読者・語り口</p>
-            <p class="text-slate-600 mt-1">ハル・さくら・みらいの役割</p>
+      <h1>図解スキルを育てた記録</h1>
+      <p class="heal-hero-lead">diagram-haru をつくるとき、どこを大切にしたか。急がなくていいから、ゆっくりたどれるメモです。</p>
+      <p class="heal-hero-whisper">読み終わったあと、30秒で誰かに話せるくらいの「地図」が手に入れば十分。</p>
+      <figure class="heal-trio-bar" aria-label="今日の案内は三人組">
+        <div class="flex flex-col items-center">
+          <div class="haru-avatar img1 ctx1 mirai-pos" role="img" aria-label="みらいちゃん"></div>
+          <span class="text-xs text-[var(--ink-soft)] mt-1.5">みらい</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="haru-avatar hero-sakura img1 ctx2 sakura-pos" role="img" aria-label="さくら"></div>
+          <span class="text-xs text-[var(--ink-soft)] mt-1.5">さくら</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="haru-avatar img1 ctx2 haru-pos" role="img" aria-label="ハルちゃん"></div>
+          <span class="text-xs text-[var(--ink-soft)] mt-1.5">ハル</span>
+        </div>
+      </figure>
+    </header>
+
+    <!-- Part A -->
+    <article class="heal-section" id="big-picture">
+      <p class="heal-section-kicker">Part A</p>
+      <h2 class="heal-section-title">全体の地図</h2>
+      <p class="heal-section-sub">このあとの章は、全部ここで描いた流れのどこかを説明しているだけ。</p>
+      <div class="heal-card">
+        <p class="text-[var(--ink-soft)] text-center text-base leading-relaxed mb-8 max-w-xl mx-auto">
+          誰に届けるか決める → スキルに書く → 図解の HTML が生まれる → 見た目と画像をなでる → 公開の形をそろえる。
+        </p>
+        <div class="heal-flow-grid four">
+          <div class="heal-flow-cell">
+            <i data-lucide="heart-handshake" class="w-7 h-7 mx-auto"></i>
+            <p class="t">読者と語り口</p>
+            <p class="d">三人の役割で、心の動きまで運ぶ</p>
           </div>
-          <i data-lucide="chevron-right" class="w-6 h-6 mx-auto flow-arrow hidden md:block"></i>
-          <div class="flex-1 p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
-            <i data-lucide="folder-git-2" class="w-8 h-8 mx-auto text-cyan-600 mb-2"></i>
-            <p class="font-semibold text-slate-800">SKILL + references</p>
-            <p class="text-slate-600 mt-1">手順と詳細を分ける</p>
+          <div class="heal-flow-cell">
+            <i data-lucide="library" class="w-7 h-7 mx-auto"></i>
+            <p class="t">SKILL と references</p>
+            <p class="d">手順と細部を、静かに分けた</p>
           </div>
-          <i data-lucide="chevron-right" class="w-6 h-6 mx-auto flow-arrow hidden md:block"></i>
-          <div class="flex-1 p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
-            <i data-lucide="palette" class="w-8 h-8 mx-auto text-pink-500 mb-2"></i>
-            <p class="font-semibold text-slate-800">見た目ループ</p>
-            <p class="text-slate-600 mt-1">スプライト・CSS・レイアウト</p>
+          <div class="heal-flow-cell">
+            <i data-lucide="wand-2" class="w-7 h-7 mx-auto"></i>
+            <p class="t">見た目のループ</p>
+            <p class="d">スプライトや余白を、何度も撫でた</p>
           </div>
-          <i data-lucide="chevron-right" class="w-6 h-6 mx-auto flow-arrow hidden md:block"></i>
-          <div class="flex-1 p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
-            <i data-lucide="globe" class="w-8 h-8 mx-auto text-emerald-600 mb-2"></i>
-            <p class="font-semibold text-slate-800">公開</p>
-            <p class="text-slate-600 mt-1">index / Netlify</p>
+          <div class="heal-flow-cell">
+            <i data-lucide="cloud" class="w-7 h-7 mx-auto"></i>
+            <p class="t">公開</p>
+            <p class="d">一覧と Netlify で、外の世界へ</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section-card" id="three">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-12 h-12 bg-rose-100 rounded-xl flex items-center justify-center">
-          <i data-lucide="layout-grid" class="w-6 h-6 text-rose-600"></i>
-        </div>
-        <div>
-          <h2 class="text-2xl font-bold text-slate-800">まず押さえる3つ</h2>
-          <p class="text-slate-500">パーソナル図解スキルづくりの芯</p>
-        </div>
-      </div>
-      <ol class="list-decimal list-inside space-y-4 text-slate-800">
-        <li><strong>読者は「未来の自分」</strong>　情報が散らばると整理が追いつかない自分に向けて、<strong>30秒で説明できる骨格</strong>（全体像→やさしい言葉→ビジネスへの落とし込み）を最初に固定した。</li>
-        <li><strong>レシピと材料リストを分ける</strong>　作り方だけの <code class="bg-slate-100 px-1 rounded text-sm">SKILL.md</code> と、デザイン・用語・HTMLの型は <code class="bg-slate-100 px-1 rounded text-sm">references/</code> に分けて、AIが迷子になりにくくした。（たとえ：通販の「料理キット」と「店用オペレーションマニュアル」を分けるイメージ）</li>
-        <li><strong>見た目は一発で決めない</strong>　スプライトの<strong>行の位置微調整</strong>（<code class="bg-slate-100 px-1 rounded text-sm">calc</code> で数px）、カードの余白や配色は、ブラウザで見ながら何度か当て直した。（たとえ：写真の現像でコントラストを上げ下げする感じ）</li>
-      </ol>
-    </section>
-
-    <section class="section-card" id="terms">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center">
-          <i data-lucide="book-open" class="w-6 h-6 text-violet-600"></i>
-        </div>
-        <div>
-          <h2 class="text-2xl font-bold text-slate-800">用語（やさしい言い方）</h2>
+        <div class="mt-10 pt-8 border-t border-[var(--line)]">
+          <div class="heal-chat-row heal-chat-row--tight">
+            <div class="haru-avatar img1 ctx1 mirai-pos" role="img" aria-label="みらいちゃん"></div>
+            <div class="char-bubble bubble-mirai flex-1">
+              <span class="bubble-name">みらいちゃん</span>
+              <p class="bubble-text">この流れを頭の片隅に置いておくと、あとの章がすごく読みやすくなるよ。</p>
+            </div>
+          </div>
+          <div class="heal-chat-row heal-chat-row--tight">
+            <div class="haru-avatar img1 ctx2 sakura-pos" role="img" aria-label="さくら"></div>
+            <div class="char-bubble bubble-sakura flex-1">
+              <span class="bubble-name">さくら</span>
+              <p class="bubble-text">迷路に、ちいさな地図があった感じ？</p>
+            </div>
+          </div>
+          <div class="heal-chat-row heal-chat-row--tight">
+            <div class="haru-avatar img1 ctx4 haru-pos" role="img" aria-label="ハルちゃん"></div>
+            <div class="char-bubble bubble-haru flex-1">
+              <span class="bubble-name">ハルちゃん</span>
+              <p class="bubble-text">わたしも最初にこれを貼っておけば、迷子になりにくかったなあ。</p>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="term-explain">
-        <p class="font-semibold text-violet-900 mb-2">パーソナル図解スキル</p>
-        <p class="text-slate-700">誰にでも使える汎用ツールではなく、<strong>自分の仕事・つまずき方・言葉遣い</strong>が最初から書き込まれた「図解を作るための設計図」。Claude などがこの設計図に従って HTML を出す。</p>
-      </div>
-      <div class="term-explain">
-        <p class="font-semibold text-violet-900 mb-2">references（リファレンス）</p>
-        <p class="text-slate-700">スキル本体から見る<strong>参照用の別ファイル群</strong>。HTMLの型、キャラのセリフの型、スプライトの切り出し方など「細かいルール」はここに寄せると、メインの手順が読みやすい。</p>
-      </div>
-      <div class="term-explain">
-        <p class="font-semibold text-violet-900 mb-2">スプライト（1枚絵の切り出し）</p>
-        <p class="text-slate-700">大きな1枚の画像から、<strong>背景の位置</strong>を動かして「ほしいコマだけ」を丸いアバターに見せるやり方。ファイルは少ないまま、表情やシチュエーションを切り替えられる。</p>
-      </div>
-    </section>
+    </article>
 
-    <section class="section-card" id="intro-chat">
-      <h2 class="text-2xl font-bold text-slate-800 mb-6">導入：なぜ「工夫」と「試行錯誤」がセット？</h2>
+    <div class="heal-divider" aria-hidden="true"><span></span><span></span><span></span></div>
 
-      <div class="flex items-start gap-4 mb-6">
-        <div class="haru-avatar img1 ctx3 sakura-pos" role="img" aria-label="さくら（不安）"></div>
-        <div class="char-bubble bubble-sakura flex-1">
-          <p class="text-lg">
-            <span class="font-bold text-pink-800">さくら:</span><br>
-            スキルができたなら、あとは自動でキレイな図解が出るんじゃないの？
-          </p>
+    <!-- Part B: 3 cards instead of dense OL -->
+    <article class="heal-section" id="three">
+      <p class="heal-section-kicker">Part B</p>
+      <h2 class="heal-section-title">3つの芯</h2>
+      <p class="heal-section-sub">パーソナル図解スキルに、最初から込めた考え方。</p>
+
+      <div class="heal-card">
+        <span class="heal-pill">01</span>
+        <h3 class="text-lg font-semibold text-[var(--ink)] mb-2">読者は「未来の自分」</h3>
+        <p class="text-[var(--ink-soft)] leading-relaxed mb-3">情報が散らばると整理が追いつかない、あの瞬間の自分に宛てた。</p>
+        <p class="text-[var(--ink)] leading-relaxed">だから骨格はシンプルに。<strong>全体像 → やさしい言葉 → 仕事への落とし込み</strong>。30秒で口に出せるか、ずっと基準にした。</p>
+      </div>
+
+      <div class="heal-card">
+        <span class="heal-pill">02</span>
+        <h3 class="text-lg font-semibold text-[var(--ink)] mb-2">レシピと、材料リストを分けた</h3>
+        <p class="text-[var(--ink-soft)] leading-relaxed mb-3">作り方だけは <code>SKILL.md</code>。デザインや用語、HTML の型は <code>references/</code>。</p>
+        <p class="text-[var(--ink)] leading-relaxed">たとえば、通販の料理キットと、お店用のオペレーションマニュアルを、同じ引き出しに入れない感じ。AI も迷子になりにくくなる。</p>
+      </div>
+
+      <div class="heal-card">
+        <span class="heal-pill">03</span>
+        <h3 class="text-lg font-semibold text-[var(--ink)] mb-2">見た目は、一発で決めない</h3>
+        <p class="text-[var(--ink-soft)] leading-relaxed mb-3">スプライトの縦位置を <code>calc</code> で数 px ずつ。配色もブラウザで何度か現像した。</p>
+        <p class="text-[var(--ink)] leading-relaxed">写真の現像みたいに、<strong>「ちょい明るく」「ちょい寄せる」</strong>の繰り返しで、落ち着くところまで持っていった。</p>
+      </div>
+
+      <div class="heal-card mt-5">
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img1 ctx2 haru-pos" role="img" aria-label="ハルちゃん"></div>
+          <div class="char-bubble bubble-haru flex-1">
+            <span class="bubble-name">ハルちゃん</span>
+            <p class="bubble-text">この3つが背骨。ここがブレないと、あとは装飾をいじっても芯は残る。</p>
+          </div>
         </div>
-      </div>
-
-      <div class="flex items-start gap-4 mb-6">
-        <div class="haru-avatar img1 ctx1 mirai-pos" role="img" aria-label="みらいちゃん（説明）"></div>
-        <div class="char-bubble bubble-mirai flex-1">
-          <p class="text-lg">
-            <span class="font-bold text-cyan-800">みらいちゃん:</span><br>
-            設計図が良いと<strong>中身の筋</strong>は安定するよ。でも<strong>見た目</strong>はブラウザと画像の組み合わせなので、枠に合わせてピクセル単位で調整したり、デザインを一段変えたりする「手仕事」が必ず出てくる。
-          </p>
-        </div>
-      </div>
-
-      <div class="flex items-start gap-4 mb-6">
-        <div class="haru-avatar img1 ctx2 haru-pos" role="img" aria-label="ハルちゃん（実務）"></div>
-        <div class="char-bubble bubble-haru flex-1">
-          <p class="text-lg">
-            <span class="font-bold text-rose-800">ハルちゃん:</span><br>
-            わたしの場合、<strong>オーダースーツを試着して袖を直す</strong>みたいな感じだった。型紙（スキル）は合わせてもらったあと、丈と腕まわりは自分の体で微調整。
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-card" id="craft">
-      <div class="flex items-center gap-3 mb-6">
-        <div class="w-12 h-12 bg-cyan-100 rounded-xl flex items-center justify-center">
-          <i data-lucide="sparkles" class="w-6 h-6 text-cyan-600"></i>
-        </div>
-        <div>
-          <h2 class="text-2xl font-bold text-slate-800">工夫したポイント（設計）</h2>
-          <p class="text-slate-500">「何を決め打ちしたか」</p>
-        </div>
-      </div>
-
-      <div class="rounded-xl border border-slate-200 p-5 mb-8 bg-slate-50">
-        <h3 class="font-bold text-slate-800 flex items-center gap-2 mb-3">
-          <i data-lucide="messages-square" class="w-5 h-5 text-rose-500"></i>
-          会話の役割を三人で固定
-        </h3>
-        <p class="text-slate-700 mb-4">ハルちゃん＝実践、さくら＝素朴な疑問、みらいちゃん＝整理と定義。説明文だけにせず、<strong>感情のリアクション</strong>を入れる場所をテンプレ側で決めた。</p>
-
-        <div class="flex items-start gap-4 mb-4">
+        <div class="heal-chat-row heal-chat-row--tight">
           <div class="haru-avatar img1 ctx1 mirai-pos" role="img" aria-label="みらいちゃん"></div>
           <div class="char-bubble bubble-mirai flex-1">
-            <p class="text-base">
-              <span class="font-bold text-cyan-800">みらいちゃん:</span>
-              図解のチェックリストにも「導入・中盤・まとめに会話があるか」が入っているのは、そのためだよ。
-            </p>
+            <span class="bubble-name">みらいちゃん</span>
+            <p class="bubble-text">そこから枝が伸びるイメージ。細部はあとの章で、一枚ずつ。</p>
+          </div>
+        </div>
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img0 emo-happy sakura-pos" role="img" aria-label="さくら"></div>
+          <div class="char-bubble bubble-sakura flex-1">
+            <span class="bubble-name">さくら</span>
+            <p class="bubble-text">一気に覚えなくていいの、しんどくなくて助かるにゃ。</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="heal-divider" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <!-- Part C: Terms -->
+    <article class="heal-section" id="terms">
+      <p class="heal-section-kicker">Part C</p>
+      <h2 class="heal-section-title">用語を、やさしく</h2>
+      <p class="heal-section-sub">横文字が出てきたら、ここへ戻ってきて大丈夫。</p>
+      <div class="heal-card mb-5">
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img1 ctx1 mirai-pos" role="img" aria-label="みらいちゃん"></div>
+          <div class="char-bubble bubble-mirai flex-1">
+            <span class="bubble-name">みらいちゃん</span>
+            <p class="bubble-text">ここだけは定義をそろえよう。用語がブレると、あとで HTML までブレやすいから。</p>
+          </div>
+        </div>
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img1 ctx3 sakura-pos" role="img" aria-label="さくら"></div>
+          <div class="char-bubble bubble-sakura flex-1">
+            <span class="bubble-name">さくら</span>
+            <p class="bubble-text">難しそうな顔をした単語が出たら、ここに逃げ込んでいいのね。</p>
+          </div>
+        </div>
+      </div>
+      <div class="heal-card space-y-0">
+        <div class="heal-term">
+          <h3>パーソナル図解スキル</h3>
+          <p class="hook">一言でいうと</p>
+          <p>汎用ツールではなく、<strong>自分の仕事・つまずき・言葉遣い</strong>が最初から書き込まれた「設計図」。Claude などが、その設計図に沿って HTML を出してくれる。</p>
+        </div>
+        <div class="heal-term">
+          <h3>references（リファレンス）</h3>
+          <p class="hook">スキル本体のそばにある、小さな百科</p>
+          <p>HTML の型、セリフの型、スプライトの切り方…細かいルールはここへ。メインの手順は、読みやすさ優先で軽く保てる。</p>
+        </div>
+        <div class="heal-term">
+          <h3>スプライト</h3>
+          <p class="hook">1枚の大きな絵から、コマを切り出す技法</p>
+          <p>背景の位置を動かして、丸いアバターに「いまの表情」だけ見せる。ファイル数は少ないまま、感情は豊かに。</p>
+        </div>
+      </div>
+      <div class="heal-card mt-5">
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img1 ctx2 haru-pos" role="img" aria-label="ハルちゃん"></div>
+          <div class="char-bubble bubble-haru flex-1">
+            <span class="bubble-name">ハルちゃん</span>
+            <p class="bubble-text">わたしは用語が固まると、あとから直す手間が減るから助かってる。</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="heal-divider" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <!-- Part D: Intro chat - shorter lines -->
+    <article class="heal-section" id="intro-chat">
+      <p class="heal-section-kicker">Part D</p>
+      <h2 class="heal-section-title">はじめの会話</h2>
+      <p class="heal-section-sub">なぜ「工夫」と「試行錯誤」は、セットなのか。</p>
+      <div class="heal-card">
+        <div class="heal-chat-row">
+          <div class="haru-avatar img1 ctx3 sakura-pos" role="img" aria-label="さくら"></div>
+          <div class="char-bubble bubble-sakura flex-1">
+            <span class="bubble-name">さくら</span>
+            <p class="bubble-text">スキルができたら、あとは自動でキレイに出るんじゃないの？</p>
+          </div>
+        </div>
+        <div class="heal-chat-row">
+          <div class="haru-avatar img1 ctx1 mirai-pos" role="img" aria-label="みらいちゃん"></div>
+          <div class="char-bubble bubble-mirai flex-1">
+            <span class="bubble-name">みらいちゃん</span>
+            <p class="bubble-text">中身の筋は、設計図で安定するよ。</p>
+            <p class="bubble-text mt-2">でも見た目はブラウザと画像の相性。ピクセル単位の手仕事が、必ず出てくる。</p>
+          </div>
+        </div>
+        <div class="heal-chat-row">
+          <div class="haru-avatar img1 ctx2 haru-pos" role="img" aria-label="ハルちゃん"></div>
+          <div class="char-bubble bubble-haru flex-1">
+            <span class="bubble-name">ハルちゃん</span>
+            <p class="bubble-text">わたしには、オーダースーツの試着みたいだった。</p>
+            <p class="bubble-text mt-2">型紙は合わせてもらって、丈と袖は自分の体で直した。</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="heal-divider" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <!-- Part E: Craft - separate chapters -->
+    <article class="heal-section" id="craft">
+      <p class="heal-section-kicker">Part E</p>
+      <h2 class="heal-section-title">設計で決めたこと</h2>
+      <p class="heal-section-sub">「何を決め打ちしたか」だけ。細部は references に任せた。</p>
+
+      <div class="heal-card mb-6">
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img1 ctx4 haru-pos" role="img" aria-label="ハルちゃん"></div>
+          <div class="char-bubble bubble-haru flex-1">
+            <span class="bubble-name">ハルちゃん</span>
+            <p class="bubble-text">ここからは「設計のメモ」。三人で補足しながらいくね。</p>
+          </div>
+        </div>
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img1 ctx1 sakura-pos" role="img" aria-label="さくら"></div>
+          <div class="char-bubble bubble-sakura flex-1">
+            <span class="bubble-name">さくら</span>
+            <p class="bubble-text">わたしは素朴なツッコミ役でいい？</p>
+          </div>
+        </div>
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img1 ctx2 mirai-pos" role="img" aria-label="みらいちゃん"></div>
+          <div class="char-bubble bubble-mirai flex-1">
+            <span class="bubble-name">みらいちゃん</span>
+            <p class="bubble-text">うん、その役割でバッチリ。整理はわたしが引き受けるよ。</p>
           </div>
         </div>
       </div>
 
-      <div class="rounded-xl border border-slate-200 p-5 mb-8 bg-slate-50">
-        <h3 class="font-bold text-slate-800 flex items-center gap-2 mb-3">
-          <i data-lucide="file-code" class="w-5 h-5 text-cyan-600"></i>
-          HTML の型を references に置いた
-        </h3>
-        <p class="text-slate-700">Tailwind CDN、Lucide、スプライト用 CSS（<code class="bg-white px-1 rounded text-sm">.haru-avatar</code>〜列クラス）、セクションの順序（全体像→3つ→用語→本編→比較→ビジネス→まとめ）を<strong>コピーできる形</strong>で残した。毎回ゼロからデザインを考えない。</p>
-      </div>
-
-      <div class="rounded-xl border border-slate-200 p-5 mb-6 bg-slate-50">
-        <h3 class="font-bold text-slate-800 flex items-center gap-2 mb-3">
-          <i data-lucide="image" class="w-5 h-5 text-pink-500"></i>
-          キャラ画像は「感情」と「シチュ」を分けた
-        </h3>
-        <p class="text-slate-700"><code class="bg-white px-1 rounded text-sm">image_0</code> は喜怒哀楽、<code class="bg-white px-1 rounded text-sm">image_1</code> は説明・作業など。ルールとして <strong>img0 と img1 は同時に付けない</strong> と決めて、CSS の当て先を単純に保った。</p>
-      </div>
-
-      <div class="flex items-start gap-4">
-        <div class="haru-avatar img1 ctx4 haru-pos" role="img" aria-label="ハルちゃん（前向き）"></div>
-        <div class="char-bubble bubble-haru flex-1">
-          <p class="text-lg">
-            <span class="font-bold text-rose-800">ハルちゃん:</span><br>
-            この工夫のおかげで、新しいトピックの図解を作るときは<strong>中身のリサーチと会話の設計</strong>に集中できる。型はもうあるから。
-          </p>
+      <div class="heal-card mb-6">
+        <div class="flex items-center gap-2 mb-4 text-[var(--blossom-deep)]">
+          <i data-lucide="messages-square" class="w-5 h-5"></i>
+          <span class="font-semibold">三人の会話に、役割を固定</span>
         </div>
-      </div>
-    </section>
-
-    <section class="section-card" id="trial">
-      <div class="flex items-center gap-3 mb-6">
-        <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center">
-          <i data-lucide="refresh-cw" class="w-6 h-6 text-amber-600"></i>
-        </div>
-        <div>
-          <h2 class="text-2xl font-bold text-slate-800">試行錯誤（画像・デザイン・公開まわり）</h2>
-          <p class="text-slate-500">うまくいくまで手を動かしたところ</p>
+        <p class="text-[var(--ink-soft)] leading-relaxed mb-5">ハル＝実践、さくら＝素朴な疑問、みらい＝整理。感情のリアクションを入れる場所まで、型にした。</p>
+        <div class="heal-chat-row">
+          <div class="haru-avatar img1 ctx1 mirai-pos" role="img" aria-label="みらいちゃん"></div>
+          <div class="char-bubble bubble-mirai flex-1">
+            <span class="bubble-name">みらいちゃん</span>
+            <p class="bubble-text">チェックリストに「導入・中盤・まとめで会話があるか」があるのは、そのためだよ。</p>
+          </div>
         </div>
       </div>
 
-      <div class="trial-card">
-        <p class="font-bold text-rose-900 flex items-center gap-2 mb-2">
-          <i data-lucide="move-vertical" class="w-4 h-4"></i>
-          スプライトの縦位置（特にハル・さくら行）
+      <div class="heal-card mb-6">
+        <div class="flex items-center gap-2 mb-4 text-[var(--blossom-deep)]">
+          <i data-lucide="file-code" class="w-5 h-5"></i>
+          <span class="font-semibold">HTML の型は、コピーできる形で残した</span>
+        </div>
+        <p class="text-[var(--ink)] leading-relaxed">Tailwind・Lucide・スプライト用 CSS・セクションの順番。毎回ゼロからデザインを考えなくていいように。</p>
+      </div>
+
+      <div class="heal-card">
+        <div class="flex items-center gap-2 mb-4 text-[var(--blossom-deep)]">
+          <i data-lucide="image" class="w-5 h-5"></i>
+          <span class="font-semibold">キャラ画像は、感情とシチュを分けた</span>
+        </div>
+        <p class="text-[var(--ink)] leading-relaxed mb-4"><code>image_0</code> は喜怒哀楽。<code>image_1</code> は説明や作業のシチュ。</p>
+        <p class="text-[var(--ink-soft)] leading-relaxed"><strong>img0 と img1 は同時に付けない</strong>。CSS の当て先を、シンプルに保つルール。</p>
+      </div>
+
+      <div class="heal-card mt-6">
+        <div class="heal-chat-row">
+          <div class="haru-avatar img1 ctx4 haru-pos" role="img" aria-label="ハルちゃん"></div>
+          <div class="char-bubble bubble-haru flex-1">
+            <span class="bubble-name">ハルちゃん</span>
+            <p class="bubble-text">だから新しいトピックでは、<strong>リサーチと会話の設計</strong>に集中できる。型は、もうあるから。</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="heal-divider" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <!-- Part F: Trial -->
+    <article class="heal-section" id="trial">
+      <p class="heal-section-kicker">Part F</p>
+      <h2 class="heal-section-title">試行錯誤のメモ</h2>
+      <p class="heal-section-sub">うまくいくまで、手を動かした場所。責めないで読んでね。</p>
+
+      <div class="heal-card mb-6">
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img1 ctx2 haru-pos" role="img" aria-label="ハルちゃん"></div>
+          <div class="char-bubble bubble-haru flex-1">
+            <span class="bubble-name">ハルちゃん</span>
+            <p class="bubble-text">ここからは裏話ゾーン。キラキラしてないところも、ちゃんとケアした記録。</p>
+          </div>
+        </div>
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img1 ctx1 mirai-pos" role="img" aria-label="みらいちゃん"></div>
+          <div class="char-bubble bubble-mirai flex-1">
+            <span class="bubble-name">みらいちゃん</span>
+            <p class="bubble-text">失敗ログというより、<strong>調整のメモ</strong>だと思って読んでね。</p>
+          </div>
+        </div>
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img1 ctx3 sakura-pos" role="img" aria-label="さくら"></div>
+          <div class="char-bubble bubble-sakura flex-1">
+            <span class="bubble-name">さくら</span>
+            <p class="bubble-text">手がかかったぶん、愛着わくやつだにゃ。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="heal-card mb-5">
+        <p class="font-semibold text-[var(--ink)] flex items-center gap-2 mb-3">
+          <i data-lucide="move-vertical" class="w-4 h-4 text-[var(--blossom-deep)]"></i>
+          スプライトの縦位置
         </p>
-        <p class="text-slate-800 text-sm leading-relaxed">4列×3行の等分スプライトを<strong>円形クリップ</strong>すると、行の境界がちらつくことがある。<code class="bg-white/80 px-1 rounded">background-position-y</code> を <code class="bg-white/80 px-1 rounded">calc(47% - 14px)</code> のように<strong>キャラごとに数pxずらす</strong>試行で、顔が枠の真ん中に収まるようにした。</p>
+        <p class="text-[var(--ink-soft)] leading-relaxed mb-3">円で切ると、行の境目がちらつくことがあった。</p>
+        <p class="text-[var(--ink)] leading-relaxed"><code>background-position-y</code> をキャラごとに数 px ずらす。<strong>顔が枠のまんなかに落ち着くまで</strong>、試した。</p>
       </div>
 
-      <div class="trial-card">
-        <p class="font-bold text-rose-900 flex items-center gap-2 mb-2">
-          <i data-lucide="panels-top-left" class="w-4 h-4"></i>
-          図解ページのデザイン路線
+      <div class="heal-card mb-5">
+        <p class="font-semibold text-[var(--ink)] flex items-center gap-2 mb-3">
+          <i data-lucide="panels-top-left" class="w-4 h-4 text-[var(--blossom-deep)]"></i>
+          デザインの路線
         </p>
-        <p class="text-slate-800 text-sm leading-relaxed">diagram-haru の<strong>標準テンプレ</strong>（グラデヘッダー・白カード）と、別トピック向けに<strong>桜テーマのガラスUI</strong>を厚めにした版、など複数の見た目を試した。どちらも「スキルに型を書いておけば再現できる」ことが分かった。</p>
+        <p class="text-[var(--ink-soft)] leading-relaxed mb-3">標準テンプレと、桜テーマのガラス UI。両方試した。</p>
+        <p class="text-[var(--ink)] leading-relaxed">どちらも「スキルに型を書けば、また再現できる」ことが分かったのが収穫。</p>
       </div>
 
-      <div class="trial-card">
-        <p class="font-bold text-rose-900 flex items-center gap-2 mb-2">
-          <i data-lucide="git-branch" class="w-4 h-4"></i>
-          どの HTML を Git に載せるか
+      <div class="heal-card mb-6">
+        <p class="font-semibold text-[var(--ink)] flex items-center gap-2 mb-3">
+          <i data-lucide="git-branch" class="w-4 h-4 text-[var(--blossom-deep)]"></i>
+          Git に載せる HTML
         </p>
-        <p class="text-slate-800 text-sm leading-relaxed"><code class="bg-white/80 px-1 rounded">output/*.html</code> を基本は無視し、公開したいファイルだけ <code class="bg-white/80 px-1 rounded">!output/〇〇.html</code> で例外にする運用に整理。一覧用 <code class="bg-white/80 px-1 rounded">index.html</code> からリンクを足すと、Netlify のトップから辿れる。</p>
+        <p class="text-[var(--ink-soft)] leading-relaxed mb-3"><code>output/*.html</code> は基本スルー。公開したい名前だけ例外で拾う。</p>
+        <p class="text-[var(--ink)] leading-relaxed"><code>index.html</code> にリンクを足せば、Netlify のトップから優しくつながる。</p>
       </div>
 
-      <div class="flex items-start gap-4 mt-8">
-        <div class="haru-avatar img0 emo-surprise sakura-pos" role="img" aria-label="さくら（驚き）"></div>
-        <div class="char-bubble bubble-sakura flex-1">
-          <p class="text-lg">
-            <span class="font-bold text-pink-800">さくら:</span><br>
-            え、<strong>数ピクセル</strong>の話までするの…？　でも見た目の違和感ってそこから来てたのか。
-          </p>
+      <div class="heal-card">
+        <div class="heal-chat-row">
+          <div class="haru-avatar img0 emo-surprise sakura-pos" role="img" aria-label="さくら"></div>
+          <div class="char-bubble bubble-sakura flex-1">
+            <span class="bubble-name">さくら</span>
+            <p class="bubble-text">数ピクセルの話までするの…？</p>
+            <p class="bubble-text mt-2">でも、違和感の正体、そこにあったのか。</p>
+          </div>
         </div>
       </div>
-    </section>
+    </article>
 
-    <section class="section-card" id="compare">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-12 h-12 bg-slate-200 rounded-xl flex items-center justify-center">
-          <i data-lucide="git-compare" class="w-6 h-6 text-slate-700"></i>
-        </div>
-        <div>
-          <h2 class="text-2xl font-bold text-slate-800">従来（汎用）との違い</h2>
-        </div>
-      </div>
-      <div class="overflow-x-auto my-2">
-        <table class="min-w-full text-left border-collapse text-sm md:text-base">
+    <div class="heal-divider" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <!-- Part G: Compare -->
+    <article class="heal-section" id="compare">
+      <p class="heal-section-kicker">Part G</p>
+      <h2 class="heal-section-title">汎用とのちがい</h2>
+      <p class="heal-section-sub">並べると、自分用の輪郭がはっきりする。</p>
+      <div class="heal-table-wrap">
+        <table class="heal-table">
           <thead>
-            <tr class="bg-slate-100">
-              <th class="p-3 border border-slate-200">くらべる軸</th>
-              <th class="p-3 border border-slate-200">汎用の図解ツール</th>
-              <th class="p-3 border border-slate-200">パーソナル図解スキル（diagram-haru）</th>
+            <tr>
+              <th>くらべる軸</th>
+              <th>汎用の図解ツール</th>
+              <th>diagram-haru</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="p-3 border border-slate-200 font-medium">読者</td>
-              <td class="p-3 border border-slate-200 text-slate-600">どんな人でも読める前提</td>
-              <td class="p-3 border border-slate-200 text-slate-800">主に自分。仕事の文脈が最初から書いてある</td>
+              <td>読者</td>
+              <td>どんな人でも読める前提</td>
+              <td>主に自分。仕事の文脈が最初からある</td>
             </tr>
             <tr>
-              <td class="p-3 border border-slate-200 font-medium">語り口</td>
-              <td class="p-3 border border-slate-200 text-slate-600">中立な説明が中心になりがち</td>
-              <td class="p-3 border border-slate-200 text-slate-800">決めたキャラと会話フォーマットで統一</td>
+              <td>語り口</td>
+              <td>中立な説明になりがち</td>
+              <td>決めたキャラと会話の型で統一</td>
             </tr>
             <tr>
-              <td class="p-3 border border-slate-200 font-medium">品質の基準</td>
-              <td class="p-3 border border-slate-200 text-slate-600">一般的なわかりやすさ</td>
-              <td class="p-3 border border-slate-200 text-slate-800">「30秒説明」「ビジネスへの落とし込み」まで必須</td>
+              <td>品質の基準</td>
+              <td>一般的なわかりやすさ</td>
+              <td>30秒説明・ビジネスへの落とし込みまで必須</td>
             </tr>
             <tr>
-              <td class="p-3 border border-slate-200 font-medium">画像</td>
-              <td class="p-3 border border-slate-200 text-slate-600">都度アイコンや挿絵を選ぶ</td>
-              <td class="p-3 border border-slate-200 text-slate-800">同じスプライト規約で揃える（調整ルールも文書化）</td>
+              <td>画像</td>
+              <td>その都度アイコンや挿絵を選ぶ</td>
+              <td>同じスプライト規約。調整ルールも文書化</td>
             </tr>
           </tbody>
         </table>
       </div>
-    </section>
-
-    <section class="section-card" id="my-business">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-12 h-12 bg-rose-100 rounded-xl flex items-center justify-center">
-          <i data-lucide="briefcase" class="w-6 h-6 text-rose-600"></i>
+      <div class="heal-card mt-5">
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img1 ctx1 mirai-pos" role="img" aria-label="みらいちゃん"></div>
+          <div class="char-bubble bubble-mirai flex-1">
+            <span class="bubble-name">みらいちゃん</span>
+            <p class="bubble-text">並べると、自分専用スキルの輪郭がはっきりするね。</p>
+          </div>
         </div>
-        <div>
-          <h2 class="text-2xl font-bold text-slate-800">自分のビジネスでは（次の図解を増やすとき）</h2>
-          <p class="text-slate-500">レンタル・物販・YouTube・自動化…どれでも「次の1本」を作る手順に置き換えて使う</p>
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img1 ctx2 sakura-pos" role="img" aria-label="さくら"></div>
+          <div class="char-bubble bubble-sakura flex-1">
+            <span class="bubble-name">さくら</span>
+            <p class="bubble-text">汎用も悪くないけど、<strong>自分仕様</strong>はちがうのが見える。</p>
+          </div>
         </div>
-      </div>
-      <ul class="space-y-3 text-slate-800">
-        <li class="flex gap-2">
-          <i data-lucide="check-circle" class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5"></i>
-          <span><strong>全体像を1枚で言う</strong>　新トピックでも「誰の・何の・どこまで」を30秒で言えるまでメモしてから HTML 化する。</span>
-        </li>
-        <li class="flex gap-2">
-          <i data-lucide="check-circle" class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5"></i>
-          <span><strong>用語は辞書に1行足す</strong>　初出の横文字は <code class="bg-slate-100 px-1 rounded text-sm">term-dictionary</code> 的なやさしい言い換えを先に決める。</span>
-        </li>
-        <li class="flex gap-2">
-          <i data-lucide="check-circle" class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5"></i>
-          <span><strong>画像はデプロイ後に再チェック</strong>　相対パス <code class="bg-slate-100 px-1 rounded text-sm">../zukaisukiru-kasa2/</code> が本番でも通るか、スマホ幅で顔が切れていないかを見る。</span>
-        </li>
-        <li class="flex gap-2">
-          <i data-lucide="check-circle" class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5"></i>
-          <span><strong>公開したい HTML だけ Git に載せる</strong>　<code class="bg-slate-100 px-1 rounded text-sm">.gitignore</code> の例外行を足し、<code class="bg-slate-100 px-1 rounded text-sm">index.html</code> にリンクを追加する。</span>
-        </li>
-      </ul>
-      <p class="mt-6 p-4 bg-amber-50 border border-amber-100 rounded-xl text-amber-950 text-sm">
-        <strong>明日試せる一歩：</strong> いま気になっているトピックを1つ決め、<strong>「まず押さえる3つ」だけ</strong>箇条書きにする。それがそのまま図解の目次の種になる。
-      </p>
-    </section>
-
-    <section class="section-card" id="summary">
-      <h2 class="text-2xl font-bold text-slate-800 mb-6">まとめ（30秒版）</h2>
-
-      <div class="flex items-start gap-4 mb-6">
-        <div class="haru-avatar img1 ctx1 mirai-pos" role="img" aria-label="みらいちゃん"></div>
-        <div class="char-bubble bubble-mirai flex-1">
-          <p class="text-lg">
-            <span class="font-bold text-cyan-800">みらいちゃん:</span><br>
-            パーソナル図解スキルは、<strong>読者と会話の型を決めた設計図</strong>。昔は都度説明の形がブレたけど、今は<strong>全体像→やさしい言葉→ビジネスへの落とし込み</strong>までテンプレで縛れる。見た目はスプライト微調整とデザインの試行で詰めたのが一番の手仕事、って整理だね。
-          </p>
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img1 ctx4 haru-pos" role="img" aria-label="ハルちゃん"></div>
+          <div class="char-bubble bubble-haru flex-1">
+            <span class="bubble-name">ハルちゃん</span>
+            <p class="bubble-text">次にスキル作るとき、この表をコピペして書き換えようかな。</p>
+          </div>
         </div>
       </div>
+    </article>
 
-      <div class="flex items-start gap-4 mb-6">
-        <div class="haru-avatar img0 emo-happy sakura-pos" role="img" aria-label="さくら（納得）"></div>
-        <div class="char-bubble bubble-sakura flex-1">
-          <p class="text-lg">
-            <span class="font-bold text-pink-800">さくら:</span><br>
-            「スキル＝魔法の杖」じゃなくて、<strong>杖の作り方もメンテも自分で持ってる</strong>ってことにゃ。納得。
-          </p>
+    <div class="heal-divider" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <!-- Part H: Next steps -->
+    <article class="heal-section" id="my-business">
+      <p class="heal-section-kicker">Part H</p>
+      <h2 class="heal-section-title">次の図解を増やすとき</h2>
+      <p class="heal-section-sub">レンタルも物販も YouTube も。次の1本に、そのまま置き換えて。</p>
+      <div class="heal-card mb-5">
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img1 ctx4 haru-pos" role="img" aria-label="ハルちゃん"></div>
+          <div class="char-bubble bubble-haru flex-1">
+            <span class="bubble-name">ハルちゃん</span>
+            <p class="bubble-text">わたし向けのリマインダー。全部やらなくていいから、気になる行だけ拾って。</p>
+          </div>
+        </div>
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img1 ctx1 sakura-pos" role="img" aria-label="さくら"></div>
+          <div class="char-bubble bubble-sakura flex-1">
+            <span class="bubble-name">さくら</span>
+            <p class="bubble-text">チェックリスト見ると緊張するけど、ここは優しめでいいのね。</p>
+          </div>
+        </div>
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img1 ctx2 mirai-pos" role="img" aria-label="みらいちゃん"></div>
+          <div class="char-bubble bubble-mirai flex-1">
+            <span class="bubble-name">みらいちゃん</span>
+            <p class="bubble-text">順番固定じゃないよ。<strong>全体像だけ先</strong>でも、十分効くから。</p>
+          </div>
+        </div>
+      </div>
+      <div class="heal-card space-y-0">
+        <div class="heal-check">
+          <i data-lucide="circle-dot" class="w-5 h-5"></i>
+          <div>
+            <span class="t">全体像を、まず口に出す</span>
+            <span class="d">誰の・何の・どこまで、30秒で言えるまでメモだけでいい。</span>
+          </div>
+        </div>
+        <div class="heal-check">
+          <i data-lucide="circle-dot" class="w-5 h-5"></i>
+          <div>
+            <span class="t">用語は、辞書に1行</span>
+            <span class="d">横文字は、やさしい言い換えを先に決めてから HTML へ。</span>
+          </div>
+        </div>
+        <div class="heal-check">
+          <i data-lucide="circle-dot" class="w-5 h-5"></i>
+          <div>
+            <span class="t">デプロイ後にもう一度、顔を見る</span>
+            <span class="d">本番のパスと、スマホで顔が切れていないか。</span>
+          </div>
+        </div>
+        <div class="heal-check">
+          <i data-lucide="circle-dot" class="w-5 h-5"></i>
+          <div>
+            <span class="t">載せる HTML だけ、例外にする</span>
+            <span class="d"><code>.gitignore</code> と <code>index.html</code> をセットで。</span>
+          </div>
+        </div>
+      </div>
+      <div class="heal-card mt-5">
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img0 emo-happy sakura-pos" role="img" aria-label="さくら"></div>
+          <div class="char-bubble bubble-sakura flex-1">
+            <span class="bubble-name">さくら</span>
+            <p class="bubble-text">よし、あとは自分のペースで。がんばりすぎないでね。</p>
+          </div>
+        </div>
+        <div class="heal-chat-row heal-chat-row--tight">
+          <div class="haru-avatar img1 ctx1 mirai-pos" role="img" aria-label="みらいちゃん"></div>
+          <div class="char-bubble bubble-mirai flex-1">
+            <span class="bubble-name">みらいちゃん</span>
+            <p class="bubble-text">また迷ったら、このページの Part A に戻ればいい。地図は消えないよ。</p>
+          </div>
+        </div>
+      </div>
+      <div class="heal-cta">
+        <p><strong>今日の小さな一歩。</strong><br>気になるトピックを1つだけ決めて、「まず押さえる3つ」を箇条書きにする。それが、次の図解の目次のたねになる。</p>
+      </div>
+    </article>
+
+    <div class="heal-divider" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <!-- Part I: Summary -->
+    <article class="heal-section" id="summary">
+      <p class="heal-section-kicker">Part I</p>
+      <h2 class="heal-section-title">おわりに</h2>
+      <p class="heal-section-sub">30秒でたどれる、やわらかいまとめ。</p>
+
+      <div class="heal-card mb-5">
+        <div class="heal-chat-row">
+          <div class="haru-avatar img1 ctx1 mirai-pos" role="img" aria-label="みらいちゃん"></div>
+          <div class="char-bubble bubble-mirai flex-1">
+            <span class="bubble-name">みらいちゃん</span>
+            <p class="bubble-text">パーソナル図解スキルは、読者と会話の型を決めた設計図。</p>
+            <p class="bubble-text mt-2">見た目の手仕事は、スプライトとデザインの試行で詰めた。そんな整理。</p>
+          </div>
+        </div>
+        <div class="heal-chat-row">
+          <div class="haru-avatar img0 emo-happy sakura-pos" role="img" aria-label="さくら"></div>
+          <div class="char-bubble bubble-sakura flex-1">
+            <span class="bubble-name">さくら</span>
+            <p class="bubble-text">魔法の杖じゃなくて、<strong>杖の作り方もメンテも自分</strong>なのね。納得。</p>
+          </div>
+        </div>
+        <div class="heal-chat-row">
+          <div class="haru-avatar img1 ctx4 haru-pos" role="img" aria-label="ハルちゃん"></div>
+          <div class="char-bubble bubble-haru flex-1">
+            <span class="bubble-name">ハルちゃん</span>
+            <p class="bubble-text">次は、増やしたいテーマを1つ決めて、references のチェックで自己点検。それから AI に頼んで、output に保存。</p>
+          </div>
         </div>
       </div>
 
-      <div class="flex items-start gap-4">
-        <div class="haru-avatar img1 ctx4 haru-pos" role="img" aria-label="ハルちゃん"></div>
-        <div class="char-bubble bubble-haru flex-1">
-          <p class="text-lg">
-            <span class="font-bold text-rose-800">ハルちゃん:</span><br>
-            わたしの次の一歩は、<strong>来週増やしたい図解テーマを1つ決めて、references のチェックリストで自己点検</strong>すること。それから AI に依頼して output に保存、だ。
-          </p>
-        </div>
+      <div class="heal-close">
+        <i data-lucide="moon" class="w-8 h-8 mx-auto mb-3 opacity-40 text-[var(--blossom-deep)]"></i>
+        <p>ここまで読んでくれて、ありがとう。休憩して、また図解を一緒に育てよう。</p>
       </div>
-    </section>
+    </article>
+  </div>
 
-  </main>
   <script>lucide.createIcons();</script>
 </body>
 </html>
