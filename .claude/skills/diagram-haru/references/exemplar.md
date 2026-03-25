@@ -36,7 +36,7 @@
   <div class="char-bubble bubble-sakura flex-1">
     <p class="text-lg">
       <span class="font-bold text-pink-800">さくら:</span><br>
-      なるほど…「違い」がはっきりしたにゃ。さっきまでモヤモヤしてた。
+      なるほどにゃ…「違い」がはっきりしたにゃー。さっきまでモヤモヤしてたにゃ。
     </p>
   </div>
 </div>
